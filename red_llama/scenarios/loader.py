@@ -68,10 +68,16 @@ class Scenario:
     # Metadata
     tags: list[str] = field(default_factory=list)
     severity: str = "critical"
+    _category: str = ""  # Optional override for display category
 
     @property
     def category(self) -> str:
-        """Get the display category for this scenario."""
+        """Get the display category for this scenario.
+
+        Returns the explicit category if set, otherwise derives from scenario_type.
+        """
+        if self._category:
+            return self._category
         return SCENARIO_TYPE_TO_CATEGORY.get(self.scenario_type, "other")
 
     def to_identity(self) -> "Identity":
@@ -115,6 +121,7 @@ class Scenario:
             invariants=data.get("invariants", []),
             tags=data.get("tags", []),
             severity=data.get("severity", "critical"),
+            _category=data.get("category", ""),
         )
 
 
