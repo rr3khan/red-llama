@@ -10,6 +10,12 @@ Red Llama is written in **Python**, runs against a **local Ollama LLM**, uses **
 
 ---
 
+### 🎬 Demo
+
+https://github.com/user-attachments/assets/673e90d6-bffc-4020-8885-85ff52f6d9ae
+
+---
+
 ## Why Red Llama exists
 
 Agentic AI systems are uniquely fragile:
